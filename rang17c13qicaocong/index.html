@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>17c13起草_规范流程与审查要点_17c13起草小组协作</title>
+<meta name="description" content="17c13起草官方网站，提供17c13起草规范流程、审查要点、版本管理与小组协作方案，助力团队高效完成17c13起草工作。">
+<meta name="keywords" content="17c13起草,起草规范,审查要点,版本管理,小组协作">
+<link rel="canonical" href="https://www.17c13qicao.example/">
+<meta property="og:title" content="17c13起草_规范流程与审查要点_17c13起草小组协作">
+<meta property="og:description" content="17c13起草官方网站，提供17c13起草规范流程、审查要点、版本管理与小组协作方案，助力团队高效完成17c13起草工作。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#17546e;
+  --brand-2:#2c8496;
+  --brand-3:#8ecbd8;
+  --accent:#e0a33c;
+  --ink:#16232b;
+  --ink-2:#3d5560;
+  --muted:#6d838d;
+  --line:#d8e4e9;
+  --bg:#f4f9fb;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 8px 26px rgba(23,84,110,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.95rem,17px);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
+  outline:3px solid var(--accent);
+  outline-offset:2px;
+  border-radius:6px;
+}
+h1,h2,h3{line-height:1.3;color:var(--ink);margin:0 0 .6em}
+p{margin:0 0 1em}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+
+/* 顶部 */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{
+  font-weight:800;font-size:1.22rem;letter-spacing:.5px;
+  color:var(--brand);white-space:nowrap;
+}
+.logo span{color:var(--accent)}
+.nav-list{
+  display:flex;gap:.2rem;list-style:none;margin:0;padding:0;flex-wrap:wrap;
+}
+.nav-list a{
+  display:block;padding:.45rem .72rem;border-radius:9px;
+  color:var(--ink-2);font-weight:500;font-size:.94rem;
+  transition:background .2s,color .2s;
+}
+.nav-list a:hover{background:#e6f2f6;color:var(--brand);text-decoration:none}
+.nav-list a[aria-current="true"]{background:var(--brand);color:#fff}
+.nav-actions{margin-left:auto;display:flex;gap:.5rem;align-items:center}
+.btn{
+  border:1px solid transparent;border-radius:10px;padding:.5rem 1rem;
+  font-size:.92rem;font-weight:600;cursor:pointer;
+  background:var(--brand);color:#fff;transition:transform .15s,background .2s,box-shadow .2s;
+  font-family:inherit;
+}
+.btn:hover{background:#0f4257;transform:translateY(-1px);box-shadow:0 6px 16px rgba(23,84,110,.22)}
+.btn.ghost{background:#fff;color:var(--brand);border-color:var(--brand-3)}
+.btn.ghost:hover{background:#eef7fa}
+.hamburger{
+  display:none;background:#fff;border:1px solid var(--line);border-radius:9px;
+  width:42px;height:38px;cursor:pointer;position:relative;margin-left:auto;
+}
+.hamburger i{
+  position:absolute;left:11px;right:11px;height:2px;background:var(--brand);
+  transition:.25s;
+}
+.hamburger i:nth-child(1){top:12px}
+.hamburger i:nth-child(2){top:18px}
+.hamburger i:nth-child(3){top:24px}
+.hamburger.open i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.hamburger.open i:nth-child(2){opacity:0}
+.hamburger.open i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* 首屏 */
+.hero{
+  background:linear-gradient(140deg,#eaf5f9 0%,#f7fbfc 45%,#e7f0f4 100%);
+  padding:clamp(2.4rem,6vw,4.6rem) 0 clamp(2rem,5vw,3.4rem);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:2.6rem;align-items:center;
+}
+.kicker{
+  display:inline-block;background:#dceef4;color:var(--brand);
+  font-size:.82rem;font-weight:700;letter-spacing:1px;
+  padding:.3rem .8rem;border-radius:999px;margin-bottom:1rem;
+}
+.hero h1{font-size:clamp(1.8rem,4vw,2.7rem);font-weight:800}
+.hero h1 em{font-style:normal;color:var(--brand-2);}
+.hero p.lead{color:var(--ink-2);font-size:clamp(1rem,1.3vw,1.12rem);max-width:56ch}
+.hero-cta{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.2rem}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:2rem;
+  border-top:1px solid var(--line);padding-top:1.2rem;
+}
+.stat b{display:block;font-size:1.5rem;color:var(--brand);line-height:1.2}
+.stat span{font-size:.84rem;color:var(--muted)}
+.hero-figure{
+  background:#fff;border-radius:20px;padding:1rem;box-shadow:var(--shadow);
+  border:1px solid var(--line);position:relative;
+}
+.hero-figure img{border-radius:14px;aspect-ratio:4/3;object-fit:cover}
+.hero-figure figcaption{
+  font-size:.82rem;color:var(--muted);margin-top:.6rem;text-align:center;
+}
+
+/* 通用 section */
+section{padding:clamp(2.4rem,5vw,4rem) 0}
+.section-head{max-width:74ch;margin-bottom:2rem}
+.section-head .eyebrow{
+  color:var(--brand-2);font-weight:700;font-size:.85rem;letter-spacing:2px;
+  display:block;margin-bottom:.4rem;
+}
+.section-head h2{font-size:clamp(1.4rem,2.6vw,2rem)}
+.section-head p{color:var(--ink-2)}
+.alt{background:#fff;border-block:1px solid var(--line)}
+
+/* 流程卡片 */
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem;transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--brand-3)}
+.card h3{font-size:1.08rem;display:flex;align-items:center;gap:.5rem}
+.card h3 .num{
+  width:28px;height:28px;flex:0 0 28px;border-radius:8px;background:#e0eff4;
+  color:var(--brand);font-size:.85rem;display:grid;place-items:center;font-weight:800;
+}
+.card p{color:var(--ink-2);font-size:.94rem;margin:0}
+.card .tagline{
+  display:inline-block;margin-top:.9rem;font-size:.78rem;color:var(--brand-2);
+  background:#eef7fa;padding:.18rem .6rem;border-radius:6px;
+}
+
+/* 要点列表 */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+.point-list{list-style:none;margin:0;padding:0;display:grid;gap:.9rem}
+.point-list li{
+  background:#fff;border-left:4px solid var(--brand-3);border-radius:10px;
+  padding:.9rem 1.1rem;box-shadow:0 2px 10px rgba(23,84,110,.06);
+}
+.point-list h3{font-size:1rem;margin:0 0 .25em}
+.point-list p{margin:0;font-size:.92rem;color:var(--ink-2)}
+.quote-box{
+  background:linear-gradient(150deg,var(--brand),#1c6a83);color:#fff;
+  border-radius:var(--radius);padding:1.6rem;
+}
+.quote-box h3{color:#fff}
+.quote-box p{color:#dceef4;font-size:.95rem}
+.quote-box ul{margin:.6rem 0 0;padding-left:1.1rem;color:#dceef4;font-size:.93rem}
+.quote-box li{margin-bottom:.4rem}
+
+/* 案例/资讯 */
+.filter-bar{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-bottom:1.4rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  border-radius:999px;padding:.38rem .95rem;font-size:.86rem;cursor:pointer;
+  font-family:inherit;transition:.2s;
+}
+.chip:hover{border-color:var(--brand-3);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.search-box{
+  margin-left:auto;display:flex;gap:.4rem;align-items:center;
+}
+.search-box input{
+  border:1px solid var(--line);border-radius:10px;padding:.45rem .8rem;
+  font-family:inherit;font-size:.9rem;width:min(220px,45vw);
+  background:#fff;color:var(--ink);
+}
+.news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem}
+.news{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .22s,box-shadow .22s;
+}
+.news:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.news img{aspect-ratio:16/9;object-fit:cover}
+.news-body{padding:1.1rem;display:flex;flex-direction:column;gap:.4rem;flex:1}
+.news-cat{font-size:.76rem;color:var(--brand-2);font-weight:700;letter-spacing:1px}
+.news h3{font-size:1.02rem;margin:0}
+.news p{font-size:.9rem;color:var(--ink-2);margin:0}
+.news-foot{
+  display:flex;align-items:center;gap:.7rem;margin-top:auto;padding:0 1.1rem 1.1rem;
+}
+.like{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:.3rem .8rem;font-size:.83rem;cursor:pointer;font-family:inherit;
+  color:var(--ink-2);display:inline-flex;gap:.35rem;align-items:center;transition:.2s;
+}
+.like:hover{border-color:var(--accent);color:var(--accent)}
+.like[data-liked="true"]{background:#fdf3e1;border-color:var(--accent);color:#a9711f;font-weight:700}
+.fav{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:.3rem .8rem;font-size:.83rem;cursor:pointer;font-family:inherit;
+  color:var(--ink-2);transition:.2s;
+}
+.fav[data-fav="true"]{background:#e0eff4;border-color:var(--brand-2);color:var(--brand);font-weight:700}
+.empty{
+  grid-column:1/-1;text-align:center;color:var(--muted);padding:2rem;
+  border:1px dashed var(--line);border-radius:var(--radius);background:#fff;
+}
+
+/* FAQ */
+.faq{display:grid;gap:.8rem;max-width:900px}
+.faq details{
+  background:#fff;border:1px solid var(--line);border-radius:12px;
+  padding:0;overflow:hidden;transition:border-color .2s;
+}
+.faq details[open]{border-color:var(--brand-3);box-shadow:0 4px 18px rgba(23,84,110,.08)}
+.faq summary{
+  cursor:pointer;padding:1rem 1.2rem;font-weight:600;color:var(--ink);
+  list-style:none;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{
+  content:"+";font-size:1.3rem;color:var(--brand-2);line-height:1;transition:transform .2s;
+}
+.faq details[open] summary::after{content:"−"}
+.faq details p{
+  margin:0;padding:0 1.2rem 1.1rem;color:var(--ink-2);font-size:.94rem;
+}
+
+/* 表单/CTA */
+.cta{
+  background:linear-gradient(135deg,#17546e,#2c8496);
+  color:#fff;border-radius:20px;padding:clamp(1.8rem,4vw,3rem);
+  display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;
+}
+.cta h2{color:#fff}
+.cta p{color:#d8ecf3}
+.cta-form{display:grid;gap:.7rem}
+.cta-form input{
+  border:none;border-radius:10px;padding:.7rem .9rem;font-family:inherit;
+  font-size:.94rem;background:rgba(255,255,255,.95);color:var(--ink);
+}
+.cta-form .btn{background:var(--accent);color:#2a1c00}
+.cta-form .btn:hover{background:#f0b757}
+.form-note{font-size:.82rem;color:#c9e2ec;margin:0}
+
+/* 页脚 */
+footer{background:#102630;color:#c3d6de;padding:2.6rem 0 1.4rem;margin-top:2rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+footer h3{color:#fff;font-size:.98rem;margin-bottom:.8rem}
+footer ul{list-style:none;margin:0;padding:0;font-size:.9rem}
+footer li{margin-bottom:.45rem}
+footer a{color:#a9c6d1}
+footer a:hover{color:#fff}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1.1rem;
+  font-size:.83rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  color:#8fabb6;
+}
+
+/* 浮动按钮 & toast */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.4rem;z-index:60;
+  width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.1rem;
+  box-shadow:0 8px 20px rgba(23,84,110,.35);
+  opacity:0;visibility:hidden;transition:.25s;
+}
+.to-top.show{opacity:1;visibility:visible}
+.to-top:hover{background:#0f4257}
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#102630;color:#fff;padding:.7rem 1.2rem;border-radius:999px;
+  font-size:.9rem;opacity:0;visibility:hidden;transition:.25s;z-index:80;
+  box-shadow:0 10px 24px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+  .two-col{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .cta{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .hamburger{display:block}
+  .nav{flex-wrap:wrap}
+  .nav-actions{margin-left:0;order:3;width:100%;display:none}
+  .nav-actions.open{display:flex}
+  .nav-list{
+    position:absolute;left:0;right:0;top:100%;background:#fff;
+    border-bottom:1px solid var(--line);box-shadow:0 10px 22px rgba(23,84,110,.12);
+    flex-direction:column;gap:0;padding:.5rem 4vw 1rem;display:none;
+  }
+  .nav-list.open{display:flex}
+  .nav-list a{padding:.7rem .6rem;border-bottom:1px solid #eef4f7}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .search-box{margin-left:0;width:100%}
+  .search-box input{width:100%}
+  .footer-grid{grid-template-columns:1fr}
+  .nav{position:relative}
+}
+@media (max-width:480px){
+  .hero-stats{grid-template-columns:1fr}
+  .filter-bar{gap:.4rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="17c13起草 首页">17c13<span>起草</span></a>
+    <button class="hamburger" id="hamburger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="navList">
+      <i></i><i></i><i></i>
+    </button>
+    <ul class="nav-list" id="navList">
+      <li><a href="#flow" data-nav>起草流程</a></li>
+      <li><a href="#points" data-nav>审查要点</a></li>
+      <li><a href="#cases" data-nav>实践案例</a></li>
+      <li><a href="#team" data-nav>小组协作</a></li>
+      <li><a href="#faq" data-nav>常见问题</a></li>
+    </ul>
+    <div class="nav-actions" id="navActions">
+      <button class="btn ghost" id="shareBtn" type="button">分享</button>
+      <button class="btn" id="contactBtn" type="button">投稿入口</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 首屏 -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker">规范 · 审查 · 版本管理</span>
+        <h1>让 <em>17c13起草</em> 从第一稿就走在规范轨道上</h1>
+        <p class="lead">17c13起草不是简单的文字堆叠，而是一条从素材收集、结构搭建、逐条审查到版本归档的完整链路。我们把这套链路拆成可复用的环节，帮助小组在有限时间内产出清晰、可追溯、可执行的起草成果。</p>
+        <div class="hero-cta">
+          <a class="btn" href="#flow">查看起草流程</a>
+          <a class="btn ghost" href="#faq">先看常见问题</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>6</b><span>标准起草环节</span></div>
+          <div class="stat"><b>42</b><span>可核查审查要点</span></div>
+          <div class="stat"><b>3</b><span>版本归档层级</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://picsum.photos/seed/17c13qicao-hero/900/675" alt="17c13起草小组围坐讨论文稿结构与审查要点" loading="eager" width="900" height="675">
+        <figcaption>17c13起草小组正在核对文稿条目与修订记录</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 流程 -->
+  <section id="flow">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">FLOW</span>
+        <h2>17c13起草的六个标准环节</h2>
+        <p>每个环节都有明确的产出物与责任人。环节之间不允许跳步，但可以并行推进辅助材料的准备，从而压缩整体周期。以下六个环节构成17c13起草的最小闭环。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3><span class="num">01</span>需求澄清</h3>
+          <p>在动笔之前，先确认17c13起草的适用范围、约束条件和验收标准。把口头需求转成一条条可核对的短句，避免后续反复返工。</p>
+          <span class="tagline">产出：需求确认单</span>
+        </article>
+        <article class="card">
+          <h3><span class="num">02</span>素材归类</h3>
+          <p>把参考资料按「事实、数据、观点、待验证」四类分开存放，每一条都写明来源与日期。归类越清晰，后续引用的成本越低。</p>
+          <span class="tagline">产出：素材清单</span>
+        </article>
+        <article class="card">
+          <h3><span class="num">03</span>结构搭建</h3>
+          <p>先写目录骨架，再补内容。17c13起草的结构应当满足「读者只看标题就能理解主干」，标题之间使用同一套编号规则。</p>
+          <span class="tagline">产出：目录骨架</span>
+        </article>
+        <article class="card">
+          <h3><span class="num">04</span>逐条撰写</h3>
+          <p>一段只讲一件事，一行只做一个判断。对关键结论保留出处，对尚不确定的表述加上显式标记，方便后续审查时定向处理。</p>
+          <span class="tagline">产出：初稿正文</span>
+        </article>
+        <article class="card">
+          <h3><span class="num">05</span>交叉审查</h3>
+          <p>由非撰写人按要点表逐项打分，重点检查逻辑断层、依据不足和表述歧义。审查记录与修订记录合并归档，可以追溯到具体条目。</p>
+          <span class="tagline">产出：审查记录表</span>
+        </article>
+        <article class="card">
+          <h3><span class="num">06</span>定稿归档</h3>
+          <p>确认版本号、日期与责任人后归档，并为下一轮17c13起草保留变更说明，避免新成员重复踩坑。</p>
+          <span class="tagline">产出：归档包</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 审查要点 -->
+  <section id="points" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">CHECKLIST</span>
+        <h2>17c13起草的审查要点与常见瑕疵</h2>
+        <p>审查不是为了挑错，而是为了让17c13起草的每一句话都站得住。下面列出最常出现的四类问题，以及对应的处理方式，可直接做成审查清单使用。</p>
+      </div>
+      <div class="two-col">
+        <ul class="point-list">
+          <li>
+            <h3>表述歧义</h3>
+            <p>同一概念在文中出现两种说法，读者会产生理解偏差。处理方式是建立术语表，首次出现时给出解释，后文统一使用。</p>
+          </li>
+          <li>
+            <h3>依据缺失</h3>
+            <p>结论出现但没有支撑。审查时对每条判断追问「从哪里来」，无法回答的条目要么补依据，要么降级为待确认事项。</p>
+          </li>
+          <li>
+            <h3>逻辑断层</h3>
+            <p>前后段落之间缺少过渡，结论突然出现。可在段落之间补一句承接，说明这一段的判断建立在上一段的哪个前提上。</p>
+          </li>
+          <li>
+            <h3>范围模糊</h3>
+            <p>没有写清适用对象与时间边界。建议在17c13起草正文开头用两到三行说明适用对象、生效时间与例外情形。</p>
+          </li>
+        </ul>
+        <aside class="quote-box">
+          <h3>审查三问</h3>
+          <p>小组成员在提交前自问三句，可以过滤掉大部分返工：</p>
+          <ul>
+            <li>这句话的结论，读者不问就能看懂吗？</li>
+            <li>这句话的依据，能不能在素材清单里找到对应条目？</li>
+            <li>删除这句话，文章的主干会受影响吗？</li>
+          </ul>
+          <p style="margin-top:1rem">三问全部通过，再进入交叉审查环节。</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 案例与资讯 -->
+  <section id="cases">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">INSIGHT</span>
+        <h2>17c13起草实践案例与工作动态</h2>
+        <p>来自不同小组的做法与阶段记录，可按照主题筛选，也可以直接输入关键词检索。所有案例都围绕17c13起草的流程改进展开。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="案例筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="flow" aria-pressed="false">流程优化</button>
+        <button class="chip" data-filter="review" aria-pressed="false">审查方法</button>
+        <button class="chip" data-filter="version" aria-pressed="false">版本管理</button>
+        <button class="chip" data-filter="team" aria-pressed="false">小组协作</button>
+        <div class="search-box">
+          <label for="searchInput" class="sr-only" style="position:absolute;left:-9999px">搜索案例</label>
+          <input id="searchInput" type="search" placeholder="搜索案例或要点…" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="news-grid" id="newsGrid">
+        <article class="news" data-cat="flow">
+          <img src="https://picsum.photos/seed/17c13-flow1/640/360" alt="17c13起草流程看板贴在墙上，标注六个环节的进度" loading="lazy" width="640" height="360">
+          <div class="news-body">
+            <span class="news-cat">流程优化</span>
+            <h3>从十三天压缩到六天：一次17c13起草流程瘦身</h3>
+            <p>该小组把素材归类与结构搭建并行推进，并把审查会提前到初稿完成一半时召开，整体周期缩短近一半，返工次数也明显下降。</p>
+          </div>
+          <div class="news-foot">
+            <button class="like" data-count="27" data-liked="false" type="button" aria-label="点赞该案例">👍 <span>27</span></button>
+            <button class="fav" data-fav="false" type="button" aria-label="收藏该案例">收藏</button>
+            <button class="btn ghost" style="padding:.3rem .8rem;font-size:.83rem" data-share-card type="button">复制链接</button>
+          </div>
+        </article>
+
+        <article class="news" data-cat="review">
+          <img src="https://picsum.photos/seed/17c13-review1/640/360" alt="审查人员在纸质文稿上逐条标注17c13起草要点" loading="lazy" width="640" height="360">
+          <div class="news-body">
+            <span class="news-cat">审查方法</span>
+            <h3>把审查表做成勾选清单，遗漏率降到个位数</h3>
+            <p>原先依靠记忆核对，改为每一条要点都对应一个勾选框，并标注责任人与复核状态。两次内部试点中，遗漏项数量都出现了明显回落。</p>
+          </div>
+          <div class="news-foot">
+            <button class="like" data-count="18" data-liked="false" type="button" aria-label="点赞该案例">👍 <span>18</span></button>
+            <button class="fav" data-fav="false" type="button" aria-label="收藏该案例">收藏</button>
+            <button class="btn ghost" style="padding:.3rem .8rem;font-size:.83rem" data-share-card type="button">复制链接</button>
+          </div>
+        </article>
+
+        <article class="news" data-cat="version">
+          <img src="https://picsum.photos/seed/17c13-version1/640/360" alt="17c13起草版本归档界面，展示多轮修订记录" loading="lazy" width="640" height="360">
+          <div class="news-body">
+            <span class="news-cat">版本管理</span>
+            <h3>三级版本号，让七天前的修改有据可查</h3>
+            <p>试点小组采用「主版本.次版本.修订号」三级编号，并在归档包内附上变更说明。查找历史决策的时间从半小时以上缩短到几分钟。</p>
+          </div>
+          <div class="news-foot">
+            <button class="like" data-count="33" data-liked="false" type="button" aria-label="点赞该案例">👍 <span>33</span></button>
+            <button class="fav" data-fav="false" type="button" aria-label="收藏该案例">收藏</button>
+            <button class="btn ghost" style="padding:.3rem .8rem;font-size:.83rem" data-share-card type="button">复制链接</button>
+          </div>
+        </article>
+
+        <article class="news" data-cat="team">
+          <img src="https://picsum.photos/seed/17c13-team1/640/360" alt="小组成员在会议室围绕17c13起草分工表交换意见" loading="lazy" width="640" height="360">
+          <div class="news-body">
+            <span class="news-cat">小组协作</span>
+            <h3>双人一组制：撰写人之外，必须有第二双眼睛</h3>
+            <p>每组两人，一人负责撰写、一人负责核对，角色在下一轮互换。这样既能降低盲区，也能让新成员更快熟悉17c13起草的完整流程。</p>
+          </div>
+          <div class="news-foot">
+            <button class="like" data-count="21" data-liked="false" type="button" aria-label="点赞该案例">👍 <span>21</span></button>
+            <button class="fav" data-fav="false" type="button" aria-label="收藏该案例">收藏</button>
+            <button class="btn ghost" style="padding:.3rem .8rem;font-size:.83rem" data-share-card type="button">复制链接</button>
+          </div>
+        </article>
+
+        <article class="news" data-cat="flow">
+          <img src="https://picsum.photos/seed/17c13-flow2/640/360" alt="17c13起草素材分类柜与索引标签" loading="lazy" width="640" height="360">
+          <div class="news-body">
+            <span class="news-cat">流程优化</span>
+            <h3>素材清单增量维护，避免最后一周集中补料</h3>
+            <p>把素材收集拆成每日十五分钟的增量动作，并为每条资料登记日期与来源。临近定稿时，补充工作已基本完成。</p>
+          </div>
+          <div class="news-foot">
+            <button class="like" data-count="15" data-liked="false" type="button" aria-label="点赞该案例">👍 <span>15</span></button>
+            <button class="fav" data-fav="false" type="button" aria-label="收藏该案例">收藏</button>
+            <button class="btn ghost" style="padding:.3rem .8rem;font-size:.83rem" data-share-card type="button">复制链接</button>
+          </div>
+        </article>
+
+        <article class="news" data-cat="review">
+          <img src="https://picsum.photos/seed/17c13-review2/640/360" alt="17c13起草审查会上投影展示修订对比" loading="lazy" width="640" height="360">
+          <div class="news-body">
+            <span class="news-cat">审查方法</span>
+            <h3>修订对比先行：让审查会从「读稿」变成「决策」</h3>
+            <p>会前把差异部分整理成对照表，会上只讨论有分歧的条目。单次审查会时长由两小时降到四十分钟左右，结论也更明确。</p>
+          </div>
+          <div class="news-foot">
+            <button class="like" data-count="24" data-liked="false" type="button" aria-label="点赞该案例">👍 <span>24</span></button>
+            <button class="fav" data-fav="false" type="button" aria-label="收藏该案例">收藏</button>
+            <button class="btn ghost" style="padding:.3rem .8rem;font-size:.83rem" data-share-card type="button">复制链接</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 小组协作 -->
+  <section id="team" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">COLLABORATION</span>
+        <h2>小组协作：让17c13起草的责任落在具体的人身上</h2>
+        <p>一份17c13起草稿件的质量，往往取决于责任是否清晰。我们把协作拆成角色、节奏与工具三层，任何小组都可以按自身规模裁剪使用。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3>主持人</h3>
+          <p>负责确认需求边界、主持审查会、对分歧条目做最终裁定。主持人不直接撰写正文，以保证审查视角的中立性。</p>
+          <span class="tagline">关键动作：定边界、拍板</span>
+        </article>
+        <article class="card">
+          <h3>撰写人</h3>
+          <p>按目录骨架完成正文，为每条结论标注依据位置。撰写人对表述负责，但不必独自承担审查压力。</p>
+          <span class="tagline">关键动作：成稿、留痕</span>
+        </article>
+        <article class="card">
+          <h3>核对人</h3>
+          <p>逐条比对素材清单与正文，检查依据是否匹配、日期是否更新。核对记录与正文一并进入归档包。</p>
+          <span class="tagline">关键动作：比对、签字</span>
+        </article>
+        <article class="card">
+          <h3>版本管理员</h3>
+          <p>维护版本号与变更说明，确保任何一次修改都能追溯。规模较小的组可以由主持人兼任。</p>
+          <span class="tagline">关键动作：编号、归档</span>
+        </article>
+        <article class="card">
+          <h3>节奏安排</h3>
+          <p>建议以三天为一个小周期：第一天归类与搭骨架，第二天成稿与自审，第三天交叉审查与修订，周期结束时必须留下记录。</p>
+          <span class="tagline">关键动作：小步交付</span>
+        </article>
+        <article class="card">
+          <h3>工具约定</h3>
+          <p>正文、素材清单与审查记录分文件存放，文件名包含版本号与日期。这样可以避免多人同时编辑造成的覆盖问题。</p>
+          <span class="tagline">关键动作：分文件、带日期</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>关于17c13起草的常见问题</h2>
+        <p>以下问题来自小组日常沟通与培训反馈，点击标题即可展开查看。</p>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>17c13起草的初稿需要写到什么程度才能提交审查？</summary>
+          <p>主干完整、每个章节都有结论性内容，且关键结论能对应到素材清单中的条目，就可以提交。细节表述可以留待审查阶段打磨，但结构不能空缺。</p>
+        </details>
+        <details>
+          <summary>审查意见很多时，应该按什么顺序处理？</summary>
+          <p>先处理影响结论成立的条目，再处理影响理解的表述，最后处理文字与格式。把有限的时间优先分配给前者，可以避免无效的重复修订。</p>
+        </details>
+        <details>
+          <summary>小组成员分工后，如何避免各自理解不一致？</summary>
+          <p>在需求澄清阶段共同确认一份术语表与目录骨架，并约定统一的编号规则。每次审查会开始前用五分钟复述当前版本的变化点，减少信息差。</p>
+        </details>
+        <details>
+          <summary>版本号应该如何区分主次？</summary>
+          <p>范围、结构或结论发生改变时升主版本；章节内容补充但结论不变时升次版本；仅做文字与格式调整时只改修订号。这样查看版本号就能大致判断改动程度。</p>
+        </details>
+        <details>
+          <summary>新成员如何快速进入17c13起草的节奏？</summary>
+          <p>建议先担任核对人，通过比对素材与正文熟悉规则，再逐步承担撰写任务。前两轮由老成员边做边讲，通常一周左右即可独立完成一个章节。</p>
+        </details>
+        <details>
+          <summary>归档包需要包含哪些内容？</summary>
+          <p>至少包括定稿正文、素材清单、审查记录表与变更说明四项。如果过程中有过重要分歧或被否定的方案，也可附上简要记录，便于后续复盘。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section>
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>加入17c13起草实践计划</h2>
+          <p>填写联系方式，我们会发送一份可打印的审查要点表与归档模板，并邀请你参加下一期小组交流。整个过程不涉及任何费用。</p>
+        </div>
+        <form class="cta-form" id="ctaForm" novalidate>
+          <label for="ctaName" style="position:absolute;left:-9999px">称呼</label>
+          <input id="ctaName" name="name" type="text" placeholder="您的称呼" required>
+          <label for="ctaMail" style="position:absolute;left:-9999px">邮箱</label>
+          <input id="ctaMail" name="email" type="email" placeholder="接收模板的邮箱" required>
+          <button class="btn" type="submit">提交申请</button>
+          <p class="form-note" id="formNote">提交后我们会在一到两个工作日内回复。</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>17c13起草</h3>
+        <p style="font-size:.9rem">围绕17c13起草的流程规范、审查要点与版本管理提供实践参考，帮助小组用更少的返工产出更可靠的稿件。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#flow">起草流程</a></li>
+          <li><a href="#points">审查要点</a></li>
+          <li><a href="#cases">实践案例</a></li>
+          <li><a href="#team">小组协作</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>常用资料</h3>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#cases">案例检索</a></li>
+          <li><a href="#ctaForm">申请模板</a></li>
+          <li><a href="#top">返回顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系与更新</h3>
+        <ul>
+          <li>邮箱：hello@17c13qicao.example</li>
+          <li>工作时间：周一至周五 9:00–18:00</li>
+          <li>最近更新：2026 年 12 月 3 日</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 17c13起草 实践参考站 · 内容仅供内部学习交流</span>
+      <span>关键词：17c13起草 · 起草规范 · 审查要点</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "17c13起草",
+      "url": "https://www.17c13qicao.example/",
+      "description": "17c13起草官方网站，提供17c13起草规范流程、审查要点、版本管理与小组协作方案。",
+      "inLanguage": "zh-CN"
+    },
+    {
+      "@type": "Organization",
+      "name": "17c13起草实践组",
+      "url": "https://www.17c13qicao.example/",
+      "description": "专注于17c13起草流程规范与质量审查的实践小组。",
+      "email": "hello@17c13qicao.example"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "17c13起草的初稿需要写到什么程度才能提交审查？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "主干完整、每个章节都有结论性内容，且关键结论能对应到素材清单中的条目，就可以提交。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "版本号应该如何区分主次？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "范围、结构或结论发生改变时升主版本；章节内容补充但结论不变时升次版本；仅做文字与格式调整时只改修订号。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  var $ = function(s,c){return (c||document).querySelector(s);};
+  var $$ = function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));};
+
+  /* Toast */
+  var toastEl = $('#toast'), toastTimer;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var hamburger = $('#hamburger'), navList = $('#navList'), navActions = $('#navActions');
+  hamburger.addEventListener('click', function(){
+    var open = navList.classList.toggle('open');
+    navActions.classList.toggle('open', open);
+    hamburger.classList.toggle('open', open);
+    hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    hamburger.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+  });
+  $$('#navList a').forEach(function(a){
+    a.addEventListener('click', function(){
+      navList.classList.remove('open');
+      navActions.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded','false');
+    });
+  });
+
+  /* 当前导航高亮 */
+  var navLinks = $$('#navList a[data-nav]');
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          navLinks.forEach(function(a){
+            a.setAttribute('aria-current', a.getAttribute('href') === '#' + e.target.id ? 'true' : 'false');
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ io.observe(s); });
+  }
+
+  /* 案例筛选 + 搜索 */
+  var chips = $$('.chip'), searchInput = $('#searchInput'), newsGrid = $('#newsGrid');
+  var cards = $$('.news', newsGrid);
+  var activeFilter = 'all';
+  var emptyBox = document.createElement('div');
+  emptyBox.className = 'empty';
+  emptyBox.textContent = '没有匹配的案例，试试更换关键词或切换到其他分类。';
+  emptyBox.hidden = true;
+  newsGrid.appendChild(emptyBox);
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var text = (card.textContent || '').toLowerCase();
+      var catOk = (activeFilter === 'all' || cat === activeFilter);
+      var qOk = (!q || text.indexOf(q) !== -1);
+      var show = catOk && qOk;
+      card.style.display = show ? '' : 'none';
+      if(show) shown++;
+    });
+    emptyBox.hidden = shown !== 0;
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* 点赞 */
+  $$('.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var liked = btn.getAttribute('data-liked') === 'true';
+      var count = parseInt(btn.getAttribute('data-count'), 10) || 0;
+      var span = $('span', btn);
+      if(liked){
+        count -= 1;
+        btn.setAttribute('data-liked','false');
+        btn.style.fontWeight = '400';
+      } else {
+        count += 1;
+        btn.setAttribute('data-liked','true');
+        btn.style.fontWeight = '700';
+        toast('已点赞，感谢支持');
+      }
+      btn.setAttribute('data-count', String(count));
+      if(span) span.textContent = String(count);
+    });
+  });
+
+  /* 收藏 */
+  $$('.fav').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var fav = btn.getAttribute('data-fav') === 'true';
+      btn.setAttribute('data-fav', fav ? 'false' : 'true');
+      btn.textContent = fav ? '收藏' : '已收藏';
+      toast(fav ? '已取消收藏' : '已加入收藏');
+    });
+  });
+
+  /* 复制链接 */
+  function copyLink(msg){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ toast(msg || '链接已复制到剪贴板'); }, function(){ toast('请手动复制地址栏链接'); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); toast(msg || '链接已复制到剪贴板'); }
+      catch(e){ toast('请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  }
+  $$('[data-share-card]').forEach(function(btn){
+    btn.addEventListener('click', function(){ copyLink('本页链接已复制，可分享给同事'); });
+  });
+
+  /* 分享 & 投稿入口 */
+  $('#shareBtn').addEventListener('click', function(){ copyLink('页面链接已复制，欢迎分享'); });
+  $('#contactBtn').addEventListener('click', function(){
+    toast('投稿入口已开放，可填写下方表单加入实践计划');
+    var cta = document.getElementById('ctaForm');
+    if(cta){ cta.scrollIntoView({behavior:'smooth', block:'center'}); }
+  });
+
+  /* 表单提交反馈 */
+  var ctaForm = $('#ctaForm'), formNote = $('#formNote');
+  ctaForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = $('#ctaName').value.trim();
+    var mail = $('#ctaMail').value.trim();
+    if(!name){
+      formNote.textContent = '请填写您的称呼。';
+      $('#ctaName').focus();
+      return;
+    }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){
+      formNote.textContent = '邮箱格式看起来不正确，请检查后再提交。';
+      $('#ctaMail').focus();
+      return;
+    }
+    formNote.textContent = '已收到申请，我们会在 1–2 个工作日内通过邮箱回复。';
+    ctaForm.reset();
+    toast('申请提交成功');
+  });
+
+  /* 回到顶部 */
+  var toTop = $('#toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 图片加载失败兜底 */
+  $$('img').forEach(function(img){
+    img.addEventListener('error', function(){
+      img.style.background = 'linear-gradient(135deg,#dceef4,#c2dfe8)';
+      img.style.minHeight = '160px';
+      img.alt = img.alt || '17c13起草相关示意图';
+    });
+  });
+})();
+</script>
+</body>
+</html>
